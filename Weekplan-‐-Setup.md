@@ -19,7 +19,7 @@ Ensure that the [web-api](https://aau-giraf.github.io/wiki/Setup/Index/) is setu
 * `npm run web`
 * `npm run android`
 * `npm run iOS`
-### Make sure to have the simulator opened before running the command
+> **Make sure to have the simulator opened before running the command**
 # Ressources
 * Expo docs
 * TanStack Query docs
