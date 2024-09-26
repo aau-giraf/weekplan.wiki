@@ -6,6 +6,109 @@
 * Variables: camelCase
 * Event handlers: camelCase (prefix with handle, example handleClick)
 * Constants: Constant case (Allcaps with underscore)
+* Custom hooks: camelCase (prefix with use example useCount)
+
+
+## Best practices
+
+### State Management in the Lowest Possible Component
+State Management in the Lowest Possible Component
+In React, it’s best practice to keep state local to the component that requires it, minimizing re-renders and increasing modularity.
+
+Poor Practice: Managing state at a high-level parent component, causing excessive re-renders of child components.
+Good Practice: Keep state in the lowest component where it is needed. Lift state only when necessary or use tools like React Context API.
+```tsx
+// Poor state management: Global state at a high level causing re-renders
+const App = () => {
+  const [count, setCount] = useState(0); // Unnecessary global state could be in Child1
+  
+  return (
+    <div>
+      <Child1 count={count} setCount={setCount}/>
+    </div>
+  );
+};
+
+// Better state management: Keeping state local to components that need it
+const Child1 = () => {
+  const [count, setCount] = useState(0);
+  return <div>{count}</div>;
+};
+```
+
+### Breaking Down Components
+In React, components should be small, reusable, and handle a specific responsibility (Single Responsibility Principle). This modular approach makes the UI easier to manage.
+
+```jsx
+// Breaking down a large component into smaller, reusable components
+const App = () => (
+  <div>
+    <Header />
+    <TodoList />
+    <Footer />
+  </div>
+);
+```
+
+###Custom Hooks
+For shared logic across multiple components, use custom hooks to eliminate repetition and improve modularity.
+```jsx
+// Custom hook for fetching data
+const useFetchData = (url) => {
+  const [data, setData] = useState(null);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const response = await fetch(url);
+      const result = await response.json();
+      setData(result);
+    };
+    fetchData();
+  }, [url]);
+
+  return data;
+};
+
+// Usage in a component
+const MyComponent = () => {
+  const data = useFetchData('/api/items');
+  return <div>{JSON.stringify(data)}</div>;
+};
+```
+
+### Derived State
+In this example, both the list of items and the item count are stored in state, even though the count can be derived from the array's length.
+
+```jsx
+import { useState } from 'react';
+
+const ItemList = () => {
+  const [items, setItems] = useState(['Item 1', 'Item 2', 'Item 3']);
+  const [itemCount, setItemCount] = useState(items.length); // Redundant state
+
+  const addItem = () => {
+    const newItems = [...items, `Item ${items.length + 1}`];
+    setItems(newItems);
+    setItemCount(newItems.length); // Manually updating redundant state
+  };
+
+  return (
+    <div>
+      <p>Total Items: {itemCount}</p> {/* Redundant state */}
+      <ul>
+        {items.map((item, index) => (
+          <li key={index}>{item}</li>
+        ))}
+      </ul>
+      <button onClick={addItem}>Add Item</button>
+    </div>
+  );
+};
+
+export default ItemList;
+```
+
+
 
 ## ESLint for Code Quality and Consistency
 ESLint is a widely-used linting tool that helps identify and fix problems in JavaScript. It can automatically enforce coding conventions, catch potential bugs, and improve the overall code quality. Using ESLint in a React project ensures consistent syntax, structure, and best practices across the team.
