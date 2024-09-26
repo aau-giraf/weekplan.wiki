@@ -50,7 +50,7 @@ const App = () => (
 );
 ```
 
-###Custom Hooks
+### Custom Hooks
 For shared logic across multiple components, use custom hooks to eliminate repetition and improve modularity.
 ```jsx
 // Custom hook for fetching data
