@@ -1,4 +1,11 @@
-
+## Naming conventions
+* Files: snakecase
+* Component: PascalCase
+* Types: PascalCase
+* Function: camelCase
+* Variables: camelCase
+* Event handlers: camelCase (prefix with handle, example handleClick)
+* Constants: Constant case (Allcaps with underscore)
 
 ## ESLint for Code Quality and Consistency
 ESLint is a widely-used linting tool that helps identify and fix problems in JavaScript. It can automatically enforce coding conventions, catch potential bugs, and improve the overall code quality. Using ESLint in a React project ensures consistent syntax, structure, and best practices across the team.
