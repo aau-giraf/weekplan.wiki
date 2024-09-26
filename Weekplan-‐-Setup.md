@@ -4,7 +4,7 @@ Ensure that the [web-api](https://aau-giraf.github.io/wiki/Setup/Index/) is setu
 # Get started
 
 1. Install one of the following:
-* [development build](https://docs.expo.dev/develop/development-builds/introduction/)
+* [Development build](https://docs.expo.dev/develop/development-builds/introduction/)
 * [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
 * [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/) (Mac only)
 * [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo (Won't work on the AAU network, use network sharing or simulator instead) 
