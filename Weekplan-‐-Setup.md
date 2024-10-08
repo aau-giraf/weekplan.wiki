@@ -1,5 +1,5 @@
 # Prerequisites 
-Ensure that the [web-api](https://aau-giraf.github.io/wiki/Setup/Index/) is setup prior to starting this process.
+Ensure that the [weekplanner-api](https://github.com/aau-giraf/weekplanner-api) is setup prior to starting this process.
 
 # Get started
 
