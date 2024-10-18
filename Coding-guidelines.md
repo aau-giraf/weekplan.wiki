@@ -117,5 +117,8 @@ If you use Visual Studio Code, the [ESlint extension](https://marketplace.visual
 
 If any of the enforced rules seem inappropriate or insufficient, please bring it up for discussion (or a pull request maybe), changes can be made in the .eslintrc.js file.
 
+## Documentation
+Each file should include documentation explaining its purpose and how it interacts with other components. Complex code segments should be accompanied by comments clarifying the logic to ensure easier understanding.
+
 ## React's coding guidelines
 Finally all the code should comply with React's own [coding guidelines](https://react.dev/reference/rules).
