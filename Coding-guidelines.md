@@ -23,16 +23,22 @@ const App = () => {
   const [count, setCount] = useState(0); // Unnecessary global state could be in Child1
   
   return (
-    <div>
-      <Child1 count={count} setCount={setCount}/>
-    </div>
+    <View>
+      <Child1 count={count} setCount={setCount} />
+    </View>
   );
 };
 
 // Better state management: Keeping state local to components that need it
 const Child1 = () => {
   const [count, setCount] = useState(0);
-  return <div>{count}</div>;
+  
+  return (
+    <View>
+      <Text>{count}</Text>
+      <Button title="Increment" onPress={() => setCount(count + 1)} />
+    </View>
+  );
 };
 ```
 
@@ -42,11 +48,11 @@ In React, components should be small, reusable, and handle a specific responsibi
 ```jsx
 // Breaking down a large component into smaller, reusable components
 const App = () => (
-  <div>
+  <View>
     <Header />
     <TodoList />
     <Footer />
-  </div>
+  </View>
 );
 ```
 
@@ -72,7 +78,11 @@ const useFetchData = (url) => {
 // Usage in a component
 const MyComponent = () => {
   const data = useFetchData('/api/items');
-  return <div>{JSON.stringify(data)}</div>;
+    return (
+    <View>
+      <Text>{JSON.stringify(data)}</Text>
+    </View>
+  );
 };
 ```
 
@@ -93,22 +103,20 @@ const ItemList = () => {
   };
 
   return (
-    <div>
-      <p>Total Items: {itemCount}</p> {/* Redundant state */}
-      <ul>
-        {items.map((item, index) => (
-          <li key={index}>{item}</li>
-        ))}
-      </ul>
-      <button onClick={addItem}>Add Item</button>
-    </div>
+    <view>
+      <Text>Total Items: {items.length}</Text>
+      <FlatList
+        data={items}
+        renderItem={({ item }) => <Text>{item}</Text>}
+        keyExtractor={(item, index) => index.toString()}
+      />
+      <Button title="Add Item" onPress={addItem} />
+    </View>
   );
 };
 
 export default ItemList;
 ```
-
-
 
 ## ESLint for Code Quality and Consistency
 ESLint is a widely-used linting tool that helps identify and fix problems in JavaScript. It can automatically enforce coding conventions, catch potential bugs, and improve the overall code quality. Using ESLint in a React project ensures consistent syntax, structure, and best practices across the team.
@@ -116,6 +124,11 @@ ESLint is a widely-used linting tool that helps identify and fix problems in Jav
 If you use Visual Studio Code, the [ESlint extension](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) can provide inline suggestions. If you use a IDE like WebStorm this should work out of the box. However, it might be necessary to run the command `npm run lint` to activate it. 
 
 If any of the enforced rules seem inappropriate or insufficient, please bring it up for discussion (or a pull request maybe), changes can be made in the .eslintrc.js file.
+
+## Prettier
+Everyone should utilise the Prettier plugin and the Prettier config from master to ensure consistency throughout the codebase. It helps avoid debates over style choices and commits changing it back and forth by automatically formatting the code according to predefined rules.
+
+If any of the enforced rules seem inappropriate or insufficient, please bring it up for discussion (or a pull request maybe), changes can be made in the .prettier.config.json file.
 
 ## Documentation
 Each file should include documentation explaining its purpose and how it interacts with other components. Complex code segments should be accompanied by comments clarifying the logic to ensure easier understanding.
