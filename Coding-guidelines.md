@@ -1,5 +1,5 @@
 ## Naming conventions
-* Files: snakecase
+* Directories/Folders: snakecase
 * Component: PascalCase
 * Types: PascalCase
 * Function: camelCase
