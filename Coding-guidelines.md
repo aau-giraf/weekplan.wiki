@@ -8,6 +8,28 @@
 * Constants: Constant case (Allcaps with underscore)
 * Custom hooks: camelCase (prefix with use example useCount)
 
+## Error Handling
+Always prefer .catch() for handling errors to maintain clean, readable, and idiomatic TypeScript code.
+
+Example
+```ts
+// Preferred
+fetchData()
+  .then(processData)
+  .then(logResult)
+  .catch((error) => {
+    console.error("An error occurred:", error);
+  });
+
+// Discouraged
+try {
+  fetchData().then(processData).then(logResult);
+} catch (error) {
+  console.error("An error occurred:", error);
+}
+```
+
+Using .catch() aligns with the Promise API, avoids unnecessary nesting, and ensures consistent error handling. Save try...catch for async/await or synchronous code.
 
 ## Best practices
 
