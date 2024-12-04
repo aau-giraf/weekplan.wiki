@@ -1,6 +1,7 @@
 ## Providers
 - Auth, what does it do and why
 - ProviderWrapper
+[Providers](https://github.com/aau-giraf/weekplan/wiki/Providers)
 
 ## axiosConfig
 
