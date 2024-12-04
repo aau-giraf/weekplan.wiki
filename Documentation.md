@@ -11,4 +11,4 @@
 ## Swipeable
 
 
-## useWeek.ts/setWeekAndYer update in code
+## useWeek.ts/setWeekAndYear update in code
