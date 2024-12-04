@@ -3,4 +3,3 @@
 * [Coding guidelines](https://github.com/aau-giraf/weekplan/wiki/Coding-guidelines)
 * [Setup project](https://github.com/aau-giraf/weekplan/wiki/Weekplan-%E2%80%90-Setup)
 * [Scrum board](https://github.com/orgs/aau-giraf/projects/38)
-* [Documentation](https://github.com/aau-giraf/weekplan/wiki/Documentation)
