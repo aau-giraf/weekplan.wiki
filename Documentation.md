@@ -11,7 +11,6 @@
 - useSwipeGesture write about that
 [Hooks](https://github.com/aau-giraf/weekplan/wiki/Hooks)
 
-## Swipeable
-
+[Swipeable](https://github.com/aau-giraf/weekplan/wiki/Swipeable)
 
 ## useWeek.ts/setWeekAndYear update in code
