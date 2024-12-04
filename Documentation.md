@@ -1,14 +1,14 @@
-Providers
+##Providers
 - Auth, what does it do and why
 - ProviderWrapper
 
-axiosConfig
+##axiosConfig
 
-Hooks 
+##Hooks 
 - useGrade as example, write about each request + axios with jwt
 - useSwipeGesture write about that
 
-Swipeable
+##Swipeable
 
 
-useWeek.ts/setWeekAndYer update in code
+##useWeek.ts/setWeekAndYer update in code
