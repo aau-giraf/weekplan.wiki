@@ -14,7 +14,7 @@ Ensure that the [weekplanner-api](https://github.com/aau-giraf/weekplanner-api) 
 5. Inside the env. file, change the `EXPO_PUBLIC_API_URL` to your local ip address. To find your local ip use on of the following commands in either you terminal for Mac or Command Prompt for Windows:
 * `ipconfig` (for Windows). look for ipv4
 * `ipconfig getifaddr en0` (for Mac) 
-6. Furthermore, make sure that the port from the env. file matches the port from the web-api.
+6. Furthermore, make sure that the port from the env. file matches the port from the weekplanner-api.
 7. Start the app with one of the following:
 * `npm run web`
 * `npm run android`
